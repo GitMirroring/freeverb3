@@ -183,6 +183,9 @@ class _FV3_(allpassm)
     long readidx_a = readidx - (long)floor_mod; if(readidx_a < 0) readidx_a += bufsize;
     long readidx_b = readidx_a - 1; if(readidx_b < 0) readidx_b += bufsize;
 
+    // IIR low-pass smoothed fractional interpolation:
+    // re-uses previous output (z_1) to reduce zipper / modulation artifacts
+    // adaptive cutoff depending on m_frac; see _process_li() for plain linear.
     z_1 = buffer[readidx_b] + m_frac * (buffer[readidx_a] - z_1);
     UNDENORMAL(z_1);
     readidx ++; if(readidx >= bufsize) readidx = 0;

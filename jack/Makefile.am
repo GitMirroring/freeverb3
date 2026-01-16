@@ -26,6 +26,10 @@ include $(top_srcdir)/audacious/plugins.make
 
 AM_CPPFLAGS += $(jack_CFLAGS) $(gtk3_CFLAGS) -I$(top_srcdir)/samples
 
+if BUILD_AUDACIOUS36
+AM_CPPFLAGS += -DAUDACIOUS36 -fvisibility=hidden
+endif
+
 if BUILD_JACK
 noinst_LTLIBRARIES = libbmp_int.la libjack_common.la
 bin_PROGRAMS = fv3_jack_strev fv3_jack_nrev fv3_jack_revmodel fv3_jack_impulser2 fv3_jack_mbcomp fv3_jack_stenh \
@@ -37,6 +41,12 @@ libbmp_int_la_SOURCES = configdb.h configdb_rcfile.c rcfile.c rcfile.h util.c ut
 libjack_common_la_CPPFLAGS = -DJACK $(AM_CPPFLAGS)
 libjack_common_la_SOURCES = plugin.h jack_main.cpp ../samples/CArg.cpp ../samples/CArg.hpp
 libjack_common_la_LIBADD = $(jack_LIBS) $(gtk3_LIBS)
+
+if BUILD_AUDACIOUS36
+libjack_common_la_SOURCES += ../audacious/so36.cpp
+else
+libjack_common_la_SOURCES += ../audacious/so.c
+endif
 
 I_LIBS += libbmp_int.la libjack_common.la
 
